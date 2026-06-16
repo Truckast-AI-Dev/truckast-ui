@@ -105,9 +105,9 @@ FOOTER (slate-800)
 - [x] Skip-to-content link for keyboard users
 
 ### Code Quality
-- [ ] No TypeScript errors (`npx tsc --noEmit`)
-- [ ] ESLint passes (`npm run lint`)
-- [ ] Build succeeds (`npm run build`)
+- [x] No TypeScript errors (`npx tsc --noEmit`)
+- [x] ESLint passes (`npm run lint`)
+- [x] Build succeeds (`npm run build`)
 
 ### Final Verification
 - [ ] Visual matches design reference layout
