@@ -91,11 +91,11 @@ FOOTER (slate-800)
 - [x] **Footer nav links** — placeholder links for future pages (About, Contact, etc.)
 
 ### Testing
-- [ ] **Test: Visitor sees branded landing page** (@happy-path) — verify hero section renders with Truckast name, headline, green CTA button, gradient background
-- [ ] **Test: Landing page has feature cards** (@happy-path) — verify 3 feature cards render with icons, titles, and descriptions
-- [ ] **Test: Landing page has footer** (@happy-path) — verify footer renders with dark background and links
-- [ ] **Test: Landing page is responsive** (@edge-case) — verify sections stack vertically on mobile viewport, buttons are full width
-- [ ] **Test: Default Next.js content is removed** (@edge-case) — verify no Vercel logo or default Next.js content exists on page
+- [x] **Test: Visitor sees branded landing page** (@happy-path) — verify hero section renders with Truckast name, headline, green CTA button, gradient background
+- [x] **Test: Landing page has feature cards** (@happy-path) — verify 3 feature cards render with icons, titles, and descriptions
+- [x] **Test: Landing page has footer** (@happy-path) — verify footer renders with dark background and links
+- [x] **Test: Landing page is responsive** (@edge-case) — verify sections stack vertically on mobile viewport, buttons are full width
+- [x] **Test: Default Next.js content is removed** (@edge-case) — verify no Vercel logo or default Next.js content exists on page
 
 ### Accessibility
 - [x] Semantic HTML elements used (`<header>`, `<main>`, `<section>`, `<footer>`, `<nav>`)
