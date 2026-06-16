@@ -1,7 +1,7 @@
 ---
 description: Implement tasks from a story breakdown with real-time PR updates
 argument-hint: [issue-number]
-allowed-tools: Bash(gh pr edit:*), Bash(gh pr view:*), Bash(npm run:*), Bash(npx:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git status:*), Bash(git diff:*), Edit, Read, Write, Glob, Grep
+allowed-tools: Bash(gh:*), Bash(npm:*), Bash(npx:*), Bash(git:*), Bash(cat:*), Bash(date:*), Edit, Read, Write, Glob, Grep
 ---
 
 # Implementation Command

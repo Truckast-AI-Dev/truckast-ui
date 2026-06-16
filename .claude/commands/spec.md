@@ -1,7 +1,7 @@
 ---
 description: Break down a user story from truckast-keystone into implementation tasks
 argument-hint: [issue-number]
-allowed-tools: Bash(gh issue view:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(git checkout:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git branch:*), Bash(git pull:*), Edit, Read, Write, Glob, Grep
+allowed-tools: Bash(gh:*), Bash(npm:*), Bash(npx:*), Bash(git:*), Bash(cat:*), Bash(date:*), Edit, Read, Write, Glob, Grep
 ---
 
 # Story Breakdown Command
