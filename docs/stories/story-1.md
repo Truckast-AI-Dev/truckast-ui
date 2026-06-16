@@ -2,7 +2,7 @@
 
 **Points:** 5 | **Priority:** P2-medium | **Platform:** Web
 **Branch:** issue-1-landing-page
-**PR:** _(pending)_
+**PR:** https://github.com/Truckast-AI-Dev/truckast-ui/pull/2
 **Source:** Truckast-AI-Dev/truckast-keystone#1
 
 ---
