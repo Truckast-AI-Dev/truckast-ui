@@ -1,7 +1,7 @@
 ---
 description: Break down a user story from truckast-keystone into implementation tasks
 argument-hint: [issue-number]
-allowed-tools: Bash(gh issue view:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(git checkout:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git branch:*), Bash(git pull:*), Edit, Read, Write, Glob, Grep
+allowed-tools: Bash(gh:*), Bash(npm:*), Bash(npx:*), Bash(git:*), Bash(cat:*), Bash(date:*), Edit, Read, Write, Glob, Grep
 ---
 
 # Story Breakdown Command
@@ -10,24 +10,20 @@ Break down user story #$ARGUMENTS from the **Truckast-AI-Dev/truckast-keystone**
 
 ---
 
-## Pre-fetched Context
+## Step 1: Fetch and Validate Issue
 
-### Issue Data (JSON)
-!`gh issue view $ARGUMENTS --repo Truckast-AI-Dev/truckast-keystone --json number,title,body,labels,state 2>&1 || echo "GH_ERROR: Failed to fetch issue #$ARGUMENTS"`
+Run this command to fetch the issue data:
 
-### Today's Date
-!`date +%Y-%m-%d`
+```bash
+gh issue view $ARGUMENTS --repo Truckast-AI-Dev/truckast-keystone --json number,title,body,labels,state
+```
 
-### Current Branch
-!`git branch --show-current 2>&1`
+If the command fails, stop and tell the user the issue number is invalid.
 
----
-
-## Step 1: Validate Pre-fetched Data
-
-1. **Check for errors**: If you see `GH_ERROR`, stop and report the issue
-2. **Verify issue exists**: Ensure the Issue Data JSON is valid
-3. **Check issue has acceptance criteria**: Look for Gherkin scenarios in the body
+Then validate:
+1. **Verify issue exists**: Ensure the JSON response is valid
+2. **Check issue has acceptance criteria**: Look for Gherkin scenarios in the body
+3. **Note the current branch**: Run `git branch --show-current`
 
 ## Step 2: Create Branch and Story Doc
 

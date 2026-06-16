@@ -1,7 +1,7 @@
 ---
 description: Implement tasks from a story breakdown with real-time PR updates
 argument-hint: [issue-number]
-allowed-tools: Bash(gh pr edit:*), Bash(gh pr view:*), Bash(npm run:*), Bash(npx:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git status:*), Bash(git diff:*), Edit, Read, Write, Glob, Grep
+allowed-tools: Bash(gh:*), Bash(npm:*), Bash(npx:*), Bash(git:*), Bash(cat:*), Bash(date:*), Edit, Read, Write, Glob, Grep
 ---
 
 # Implementation Command
@@ -10,34 +10,36 @@ Implement the tasks defined in the story breakdown document for issue #$ARGUMENT
 
 ---
 
-## Pre-fetched Context
+## Step 1: Gather Context
 
-### Story Document
-!`cat docs/stories/story-$ARGUMENTS.md 2>&1 || echo "ERROR: Story doc not found. Run /spec $ARGUMENTS first."`
+Run these commands to understand the current state:
 
-### Git Status
-!`git status --porcelain 2>&1`
+1. **Read the story document**:
+   ```bash
+   cat docs/stories/story-$ARGUMENTS.md
+   ```
+   If the file doesn't exist, stop and tell the user to run `/spec $ARGUMENTS` first.
 
-### Current Branch
-!`git branch --show-current 2>&1`
+2. **Check current branch**:
+   ```bash
+   git branch --show-current
+   ```
+   Should be `issue-$ARGUMENTS-*`, not `main`.
 
-### PR Number
-!`gh pr list --head "$(git branch --show-current)" --json number --jq '.[0].number' 2>&1 || echo "NO_PR"`
+3. **Check git status**:
+   ```bash
+   git status --porcelain
+   ```
 
-### Today's Date
-!`date +%Y-%m-%d`
+4. **Find the PR number**:
+   ```bash
+   gh pr list --head "$(git branch --show-current)" --json number --jq '.[0].number'
+   ```
 
----
-
-## Step 1: Validate Context
-
-1. **Check for errors**: If you see `ERROR:`, tell the user to run `/spec $ARGUMENTS` first
-2. **Verify branch**: Should be `issue-$ARGUMENTS-*`, not `main`
-3. **Check PR exists**: Note the PR number for updates
-4. **Scan tasks**: Count total `- [ ]` (pending) and `- [x]` (completed)
-5. **Determine status**:
+5. **Scan tasks** in the story document:
+   - Count `- [ ]` (pending) and `- [x]` (completed)
    - All `- [ ]` → `READY` (start from beginning)
-   - Mix of `- [ ]` and `- [x]` → `IN_PROGRESS` (resume from first unchecked)
+   - Mix → `IN_PROGRESS` (resume from first unchecked)
    - All `- [x]` → `COMPLETED` (report done)
 
 ## Step 2: Read Design System
